@@ -1,0 +1,3 @@
+Pointwise checks including m=n^3: 10
+Six lines: eps=1/14. Blowup: t=8, eps=1/16.
+No computation of exceptional curves or exponent threshold.
