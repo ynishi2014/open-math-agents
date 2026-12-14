@@ -1,0 +1,634 @@
+Rebuilding A066023FiberTrace
+Rebuilding A066023FiberLabels
+Rebuilding A066023PolynomialLift
+Rebuilding A066023PolynomialSmall
+Rebuilding A066023PolynomialCubic
+Rebuilding A066023CurveFibers
+Rebuilding A066023CurveDescent
+Rebuilding A066023CurveFactors
+Rebuilding A066023CurveNorm
+Rebuilding A066023CurveOrder
+Rebuilding A066023CurveRotation
+Rebuilding A066023CurveClosest
+Rebuilding A066023CurveDisks
+Rebuilding A066023CurvePoints
+Rebuilding A066023CurveGalois
+Rebuilding A066023CurveSparse
+Rebuilding A066023CurveResidue
+Rebuilding A066023CurveQuadratic
+Rebuilding A066023CurveHigh
+Rebuilding A066023CurveAffine
+Rebuilding A066023CurveSeven
+Rebuilding A066023CurveIntegers
+Rebuilding A066023CurveSevenMod
+Rebuilding A066023CurveField
+Rebuilding A066023CurveKappa
+Rebuilding A066023CurveKappaRank
+Rebuilding A066023CurveRows
+Rebuilding A066023CurveCross
+Rebuilding A066023CurveInterpolation
+Rebuilding A066023CurveCluster
+Rebuilding A066023CurveGrowth
+Rebuilding A066023CurveCoords
+Rebuilding A066023CurveLocalFactors
+Rebuilding A066023CurveLocalInput
+Rebuilding A066023CurveLocalOutput
+Rebuilding A066023CurveSix
+Rebuilding A066023CurveResidual
+Rebuilding A066023DegreeSevenRoots
+Rebuilding A066023CurveInertia
+Rebuilding A066023DegreeSevenOrder
+Rebuilding A066023DegreeSevenOuter
+Rebuilding A066023DegreeSevenClosest
+Rebuilding A066023DegreeSevenBoundaries
+Rebuilding A066023DegreeSevenGrid
+Rebuilding A066023CurveBranchTrace
+Rebuilding A066023CurveTraceMoments
+Rebuilding A066023CurveTraceAffine
+Rebuilding A066023CurveBranchScale
+Rebuilding A066023CurveSparseAffine
+Rebuilding A066023CurveBranchInput
+Rebuilding A066023DegreeSevenBranch
+Rebuilding A066023DegreeSevenAffine
+Rebuilding A066023DegreeSevenSlope
+Rebuilding A066023SevenCoords
+Rebuilding A066023SevenInput
+Rebuilding A066023SevenBudget
+Rebuilding A066023SevenCount
+Rebuilding A066023SevenRowUnit
+Rebuilding A066023SevenOrbit
+Rebuilding A066023SevenFull
+Rebuilding A066023SevenTriple
+Rebuilding A066023SevenGroups
+Rebuilding A066023SevenEliminate
+Rebuilding A066023CurveSevenFinal
+Rebuilding A066023CurveHigher
+Rebuilding A066023CurveDiskModel
+Rebuilding A066023CurveDiskCompare
+Rebuilding A066023CurveAnchor
+Rebuilding A066023CurveThirty
+Rebuilding A066023CurveDiskFibers
+Rebuilding A066023CurveResidueCount
+Rebuilding A066023CurveDiskMass
+Rebuilding A066023CurveMixed
+Rebuilding A066023CurveSingle
+Rebuilding A066023CurveFirstVariation
+Rebuilding A066023CurveExpansion
+Rebuilding A066023CurveTwoPoints
+Rebuilding A066023CurveMultiplicity
+Rebuilding A066023CurveSimple
+Rebuilding A066023CurveGap
+Rebuilding A066023CurveHigherBranch
+Rebuilding A066023CurveHigherAffine
+Rebuilding A066023HigherCoords
+Rebuilding A066023HigherInput
+Rebuilding A066023HigherBudget
+Rebuilding A066023HigherOutput
+Rebuilding A066023HigherVanish
+Rebuilding A066023HigherSlope
+Rebuilding A066023HigherDifference
+Rebuilding A066023HigherDerivative
+Rebuilding A066023HigherContact
+Rebuilding A066023HigherUnit
+Rebuilding A066023HigherEnlarge
+Rebuilding A066023HigherRing
+Rebuilding A066023HigherNorms
+Rebuilding A066023HigherWideOutput
+Rebuilding A066023HigherCover
+Rebuilding A066023HigherExternal
+Rebuilding A066023HigherPair
+Rebuilding A066023HigherGrowth
+Rebuilding A066023HigherRow
+Rebuilding A066023HigherTripleSmall
+Rebuilding A066023HigherTripleRoot
+Rebuilding A066023HigherTripleShape
+Rebuilding A066023HigherShift
+Rebuilding A066023HigherCubic
+Rebuilding A066023HigherTriple
+Rebuilding A066023HigherOrbit
+Rebuilding A066023HigherFourier
+Rebuilding A066023HigherFourRows
+Rebuilding A066023HigherEdge
+Rebuilding A066023HigherSurvive
+Rebuilding A066023HigherEndpoints
+Rebuilding A066023HigherFull
+Rebuilding A066023CurveEight
+Rebuilding A066023NineTriple
+Rebuilding A066023NineSwap
+Rebuilding A066023NineCubic
+Rebuilding A066023NineShape
+Rebuilding A066023NineFifth
+Rebuilding A066023NineLinear
+Rebuilding A066023NineContact
+Rebuilding A066023NineHigh
+Rebuilding A066023NineImpossible
+Rebuilding A066023NineTranslate
+Rebuilding A066023NineLast
+Rebuilding A066023CurveNine
+Rebuilding A066023CurveOnePole
+Rebuilding A066023CurveIntegerPairs
+'A066023.Parametric.root_sum_of_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.fiber_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.of_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.trace_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.fiberSum_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.fiberSum_const_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.trace_with_lead' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.first_two_traces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.primitive_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.primitive_interpolate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.moment_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.moment_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.moment_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.moment_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.full_fiber_labels_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.fiber_labels_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.fiber_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.eval_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.label_alternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.geometric' depends on axioms: [propext, Quot.sound]
+'A066023.Parametric.sum_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.coprime_of_disjoint_complex_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.product_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.power_coprime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.classify_unity_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.classify_polynomial_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.classify_unity_small_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.classify_polynomial_small_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.unity_of_cubic_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.polynomial_of_cubic_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_fiber_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_primitive_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_singletons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_descend_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_singleton_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_cyclotomic_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_sections' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_primitive_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_centers_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_six_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_norm_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_pi_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_pi_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_pi_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_pi_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_rat_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_conjugate_norm_of_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_conjugate_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_integer_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_approx_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.exponent_transitive' depends on axioms: [propext, Quot.sound]
+'A066023.Parametric.exponent_injective' depends on axioms: [propext, Quot.sound]
+'A066023.Parametric.exponent_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_isometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_no_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_ultra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_unique_closest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_six_boundaries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_near_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_disk_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_six_disks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_disjoint_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_roots_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_six_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_rotation_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_rotate_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_grid_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_sparse_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_one_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_freeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.PrimeResidue.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.PrimeResidue.le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.PrimeResidue.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.PrimeResidue.add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.PrimeResidue.sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.PrimeResidue.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_residue_power' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_normalized_approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_interpolate_quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_quadratic_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_high_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.diskIndex_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.diskIndex_surj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.diskIndex_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.rotateInput_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.rotateInput_surj' depends on axioms: [propext, Quot.sound]
+'A066023.Parametric.curve_label_rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_affine_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_exp_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_six_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_six_rational' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_six_grid_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_seven_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_seven_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curveIn_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curveIn_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curveInt_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curveO_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curveO_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curveRed_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curveMod_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curveMod_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_coprime_unit_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_local_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_local_factor_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_local_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_member_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_field_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_field_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_frobenius_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_field_frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_nil_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_mod_faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.kappaPoly_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.kappaPoly_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curveKappa_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curveKappa_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curveKappa_red' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_kappa_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_kappa_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_top_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_pair_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_rank_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_rank_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_no_square_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_red_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_interpolation_contradiction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.centerGroup_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_group_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_cluster_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_growth_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_growth_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.CurveCluster.scale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.CurveCluster.scale_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.CurveCluster.coord_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.CurveCluster.coord_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.CurveCluster.coord_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.CurveCluster.coord_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.CurveCluster.point_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.CurveCluster.point_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.CurveCluster.point_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.CurveCluster.point_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.CurveCluster.residue_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.CurveCluster.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.CurveCluster.factor_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.CurveCluster.factor_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.CurveCluster.factor_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.CurveCluster.product_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.CurveCluster.product_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.CurveCluster.product_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.CurveCluster.product_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.CurveCluster.input_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.CurveCluster.input_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.CurveCluster.pure_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.CurveCluster.input_reductions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.CurveCluster.output_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.CurveCluster.output_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.CurveCluster.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_grid_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.classification_degree_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.classification_degree_six_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_min_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_residual_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.degree_seven_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.degree_seven_primitive_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_unit_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.PrimeResidue.pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.PrimeResidue.zpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_rotate_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_period_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_character_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_centers_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_centers_rotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_field_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_norm_diff_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.degree_seven_order_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.degree_seven_central' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.degree_seven_no_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_product_first_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.degree_seven_small_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_no_double_frobenius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.degree_seven_no_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_inner_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.degree_seven_closest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.degree_seven_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.degree_seven_origin_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.degree_seven_boundaries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_disk_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_full_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.degree_seven_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_trace_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_branch_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_trace_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_trace_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_trace_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_trace_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_open_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_sparse_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_branch_points_dist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_branch_free_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_branch_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_branch_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_sparse_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_input_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_branch_of_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_branch_of_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenGrid.center_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenGrid.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenGrid.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenGrid.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenGrid.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.degree_seven_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenGrid.high_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenGrid.remainder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenGrid.remainder_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenGrid.remainder_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.main_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.radius_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.scale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.scale_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.coord_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.coord_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.coord_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.coord_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.point_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.point_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.point_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.point_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.residue_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.factor_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.factor_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.factor_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.product_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.product_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.product_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.product_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.input_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.input_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.pure_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.seven_root_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.input_reductions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.output_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.output_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.slope_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_partition_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenGrid.minimum_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenGrid.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenGrid.slope_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.degree_seven_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.seven_row_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.seven_orbit_of_generator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.PrimeResidue.red' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.product_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.derivative_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.useful_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.full_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.seven_triple_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.seven_triple_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.six_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.card_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenGrid.same_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenGrid.orbit_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenGrid.orbit_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenGrid.orbit_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenGrid.pick_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenCluster.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.SevenGrid.impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.classification_degree_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.classification_degree_seven_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_four_primitive_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_higher_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherData.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherData.inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherData.extra_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherData.roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherData.extra_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherData.avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.disk_models' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.DiskModel.eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.DiskModel.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_scale_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.DiskModel.identify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.DiskModel.counts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.DiskModel.small_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_open_surplus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherData.base_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherData.shift_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_open_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherData.anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherData.all_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherData.all_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherData.thirty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherData.other_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherData.disk_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_root_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_derivative_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_cover_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherData.disk_foreign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_rational_roots_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_rotation_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherData.other_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherData.group_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherData.mass_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_pure_of_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherData.group_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherData.group_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherData.group_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherData.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_aeval_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherData.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curveUniform_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curveUniform_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curveUniform_red' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_fiber_variation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_scale_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherData.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.DiskModel.shift_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherData.two_points' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.CurveExpansion.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.CurveExpansion.red' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.CurveExpansion.residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.CurveExpansion.multiplicity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherData.mixed_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherData.no_mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherData.simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherData.open_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherData.extra_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherData.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherData.radius_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherData.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherData.branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherData.affine_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherData.affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_higher_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherGrid.at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherGrid.center_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherGrid.near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherGrid.injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherGrid.cluster' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.origin_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.main_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.sizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.extra_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.radius_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.scale_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.scale_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.coord_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.coord_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.coord_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.coord_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.point_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.point_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.point_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.point_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.residue_indices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.red_point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.simple_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.large_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.input_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.input_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.input_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.pure_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.red_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.budget_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.vanish_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.main_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.h_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.open_vanish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.large_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.h_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.slope_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherGrid.slope_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.full_input_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.w_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.small_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.open_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.derivative_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_small_nat_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_derivative_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.normalize_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.zero_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.zero_degrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.unit_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.pair_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.DiskModel.enlarged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.outer_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.outer_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.outer_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.outer_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.outer_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.outer_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.wide_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.scale_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.outer_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.output_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherGrid.diff_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.wide_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.wide_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.wide_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.wide_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.wide_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.external' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.far_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.foreign_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherGrid.bad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherGrid.high_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.external_low' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.no_empty_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.no_pair_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.growth_of_wide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_weight_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_weight_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.triple_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.higher_triple_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.higher_linear_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.higher_coeff_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.triple_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.triple_eight_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.higher_two_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.higher_row_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.higher_triple_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.triple_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.higher_shift_map' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.higher_shift_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.shift_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.shift_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.higher_shift_div' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.higher_zero_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.cubic_coeff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.higher_reciprocal_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.triple_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.no_triple_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.full_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.higher_vanish_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.higher_moment_position' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.higher_moment_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.higher_kappa_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.higher_transform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.higher_annihilate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.higher_survive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.higher_four_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.higher_fourier_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.higher_power_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.higher_power_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.higher_row_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.shift_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.low_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.higher_character_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.no_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.classification_degree_eight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.classification_degree_eight_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.wide_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.no_triple_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.pair_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.pair_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.nine_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.nine_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.nine_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.nine_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.nine_fifth_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.no_three_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.nine_pair_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.nine_pair_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.nine_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.zero_row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.nine_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.nine_high' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.nine_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.nine_translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.HigherCluster.no_zero_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.classification_degree_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.classification_degree_nine_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.classify_unity_through_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_one_pole_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_one_pole_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_one_pole_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_one_pole_infinite_params' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_one_pole_infinite_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_fixed_denominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_dvd_of_unbounded_quotients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_one_pole_integer_pairs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Parametric.curve_finite_pairs_through_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 22 theorem signatures.
+Verified 129 modules and 503 public results.

@@ -6,7 +6,7 @@ $$1<n<m<n^3,\qquad n^7+1\mid m^7+1 .$$
 
 The conjecture says there are none.
 
-**Status (updated 14 December 2026, evening): two statements are now checked in Lean against OpenAI's own proof, with no external hypothesis left: every intermediate solution lies on one fixed curve, and the H1 branch has finitely many candidates. The count $O(N^{1/10})$ still rests on paper proofs. Nothing here is refereed.** Everything depends on theorems that OpenAI published with Lean proofs on 12 December 2026. Nothing here proves the conjecture or shows that the exceptions are finite in number.
+**Status (updated 15 December 2026). Checked in Lean, with no external hypothesis left: every intermediate solution lies on one fixed curve; the H1 branch has finitely many candidates; and the classification of polynomial families of input degree at most 9, which fixes the exponent $1/10$. The count $O(N^{1/10})$ itself still uses Siegel's theorem on paper. Nothing here is refereed.** Everything depends on theorems that OpenAI published with Lean proofs on 12 December 2026. Nothing here proves the conjecture or shows that the exceptions are finite in number.
 
 ## Result
 
@@ -42,6 +42,26 @@ What was run: OpenAI's 648 modules up to `Bounds.lean` were compiled with Lean 4
 `verify_a066023_joint_radical.py` is the script that did this. Like the other verification script it needs helper modules of the working directory that are not in this extract, so it documents the procedure and does not run as is. The build has been run once, on one machine, by the AI agent that wrote the proofs. An independent rebuild would be welcome.
 
 Limits. The constants $B$, the polynomials $P$ and $Q$, and any bound on $n$ are only shown to exist. The trust placed in OpenAI's proof is now confined to one arithmetic theorem about integers, whose kernel check we reran; it has still not been reviewed by human mathematicians. H1 remains open.
+
+## Lean verification of the classification up to input degree 9
+
+Added 15 December 2026. The exponent $1/10$ comes from this statement, for $1\le d\le 9$:
+
+> If $G,H\in\mathbb Q[T]$, $\deg G=d$, $\deg H\le 3d$ and $G^7-1\mid H^7-1$, then $H\in\{1,G,G^2,G^3\}$.
+
+Degrees up to 5 were already in Lean. Degrees 6 to 9 were paper proofs with $7$-adic disks, written on 4 December. They are now proved in Lean: `classification_degree_six`, `..._seven`, `..._eight`, `..._nine`, combined in `classify_unity_through_nine` in [proofs/A066023CurveOnePole.lean](proofs/A066023CurveOnePole.lean). Each takes only the degree and divisibility hypotheses. No error that changes the exponent was found in the paper proofs. Several steps were replaced by shorter arguments: the Hensel steps by direct comparison of products of linear factors, and the finite searches over residues by degree comparisons and difference arguments.
+
+The same file proves the consequence used by the count: if $f^7+1=(g^7+1)h$ in $\mathbb Q[T]$ and the rational points with $1<g(z)<f(z)<g(z)^3$ are unbounded, then $\deg f\le 3\deg g$ and $\deg g\ge 10$. `curve_finite_pairs_through_nine` states it for integer pairs: for fixed $g,f$ with $\deg g\le 9$, only finitely many intermediate solutions have the form $(g(z),f(z))$ with $z$ rational.
+
+Record: 129 files, built with Lean 4.33.1; `#print axioms` on 503 theorems in [certificates/a066023-curve-lean.txt](certificates/a066023-curve-lean.txt) shows only `propext`, `Classical.choice` and `Quot.sound`; no `sorry`, no `native_decide`. [proofs/A066023-curve-classification-lean.md](proofs/A066023-curve-classification-lean.md) describes the proofs. As with the other parts, the build was run once, by the agent that wrote it, and `verify_a066023_curve.py` needs helper modules that are not in this extract.
+
+**Why the count stops at $1/10$.** [proofs/A066023-curve-uniform-audit.md](proofs/A066023-curve-uniform-audit.md) goes through every step of these proofs and records which inequality it uses as a function of $d$. The method stops at $d=10$, and not at one place: the choice of the first disk, the root count when an extra root shares a disk, the derivative comparison, the pigeonhole over the six disks, the $7$-adic precision and the bound on the slope each fall short at $d=10$, typically by one unit. The trace argument, the uniqueness of the nearest centre and the seven-point congruence do not depend on $d$. Whether the classification holds for all $d$ is **not known**. A search over 59,877 inputs $G$ of degree 10 to 14 from six structured families (multiples of $\Phi_7$, compositions, cyclic and Chebyshev types) found no nonstandard $H$; that search does not cover all $G$. To rerun it (needs python-flint):
+
+```sh
+python3 check_a066023_curve_uniform.py | cmp - certificates/a066023-curve-uniform.txt
+```
+
+If the classification held for every degree, the exceptions would number $O(\log N)$, coming only from sequences of unit powers in a real quadratic field; those are excluded so far only for curves of degree at most 7 in $m$ and part of degree 8.
 
 ## The six-line argument
 
@@ -105,7 +125,7 @@ python3 -m unittest discover -s tests -p 'test_three_block_vojta.py'
 
 1. **OpenAI's theorem.** The Lean proof passed kernel replay in Andrew Sutherland's [independent check](https://math.mit.edu/~drew/vojta/). `lake comparator` fails there on differing proof terms of auxiliary propositions. That page states that whether the Lean statements say what the paper claims is not settled by those checks. The proof has not been reviewed by human mathematicians. We did not rebuild the external Lean code.
 2. **The application to this problem.** For the existence of the curve and for H1 finiteness this is now done in Lean (see above). The geometric versions, which match surfaces, divisors, heights and counting models to the Lean definitions, remain paper arguments.
-3. **The fixed-curve theorems, needed for the count $O(N^{1/10})$, density 1 and the perfect powers.** These are paper proofs from 4 December 2026. The classification for input degree at most 5 is in Lean ([proofs/A066023PolynomialSmall.lean](proofs/A066023PolynomialSmall.lean)); degrees 6 to 9 are paper arguments with $7$-adic disks.
+3. **The fixed-curve theorems, needed for the count $O(N^{1/10})$, density 1 and the perfect powers.** The classification of polynomial families for input degree at most 9 is now in Lean (see above). The reduction of the count to that classification uses Siegel's theorem on integral points, which is not available in Mathlib; it remains a paper proof from 4 December 2026, as does the treatment of the two-pole components and of perfect powers.
 
 Before 14 December the same conclusions were conditional on Vojta's conjecture for the 49-point blow-up.
 
@@ -120,6 +140,7 @@ Before 14 December the same conclusions were conditional on Vojta's conjecture f
 - `proofs/A066023-vojta-density.md`: the main note.
 - `proofs/A066023-fixed-curve-*.md`, `proofs/A066023-profinite-density.md`: counting on a fixed curve.
 - `proofs/A066023-degree-*.md`, `A066023-polynomial.md`, `A066023-pell-families.md` and the remaining notes: the classification of polynomial and unit-power families that the count uses, with their direct supporting notes.
+- `proofs/A066023Curve*.lean`, `proofs/A066023DegreeSeven*.lean`, `proofs/A066023Higher*.lean`, `proofs/A066023Nine*.lean` and the files they import: the classification up to degree 9. `proofs/A066023-curve-classification-lean.md` and `proofs/A066023-curve-uniform-audit.md` describe it.
 - `proofs/joint-radical/*.lean`, `proofs/A066023-vojta-lean-routes.md`: the Lean proofs from `jointRadicalBound` and their description.
 - `proofs/A066023-three-block-*.md`, `proofs/A066023Output*.lean`: the H1 finiteness note and the Lean proof of the exceptional-curve bound.
 - The other `proofs/*.lean` and `A066023Denominator.lean`: Lean sources cited by the 4 December notes. They are included as written and were not rebuilt for this release.
