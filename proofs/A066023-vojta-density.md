@@ -1,6 +1,6 @@
 # A066023 の全入力に対する例外数と大きい冪
 
-2026年12月4日初稿、12月14日改訂。OpenAI の公開定理からの紙上の帰結。ここでの適用と固定曲線の議論全体は Lean 未形式化。
+2026年12月4日初稿、12月14日改訂。全途中解を含む非零多項式の存在は [OpenAI の印付き直線の積の定理から Lean で検証した](A066023-vojta-lean-routes.md)。固定曲線上の個数と冪の議論は紙上の証明である。
 
 \(a(n)\) を \(n^7+1\mid m^7+1\) となる最小の整数 \(m>n\) とする。
 \(n^3\) は常に解である。以下の**途中解**を扱う。
@@ -18,12 +18,12 @@
 \(b,k\) は整数。特に等式が成立する入力の自然密度は1であり、指数の境界は底に依存しない。
 \(P\) の係数、個数の定数、\(L\) の数値は求めていない。例外が有限個かどうかもこの帰着だけでは決まらない。
 
-12月4日には Vojta の不等式を仮定した。以下では OpenAI の
+12月4日には Vojta の不等式を仮定した。多項式の存在について、[Lean で検証した経路](joint-radical/JointResults.lean)に加え、以下では OpenAI の
 [truncated_height_inequality の証明](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Vojta/Main.lean#L44-L65)
 と[同じ版の定義](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Vojta/Statements.lean#L91-L302)を用いる。六直線だけの証明と49点を吹き上げる証明のどちらか一方で足りる。
 Alpöge の明示版、H1 の有限性、原稿の内部補題を使った数値化はいずれも使わない。
 [MIT の検査記録](https://math.mit.edu/~drew/vojta/)ではカーネル検査は通り、
-lake comparator は補助命題の証明項の相違で失敗している。外部のビルドはここでは再実行していない。
+lake comparator は補助命題の証明項の相違で失敗している。ここでは `truncated_height_inequality` 全体のビルドは行っていない。`jointRadicalBound` までの依存先を再構築した。
 
 この問題で 49 個の根の対を吹き上げ、Vojta 予想を例外曲線に帰着する着想は、Little Mimir / Forge（@njridings）の公開記録 #1004859 による。同記録は特定の114通りの剰余集合について条件付きの大域的有限性を報告している。ここでは全剰余集合を対象とし、元の座標での固定曲線上の個数評価を組み合わせる。最大公約数を例外因子の高さで測る方法は Silverman に従う。[公開記録 #1004859](https://lefttosolve.com/api/desk/board?problem=oeis-a066023&since=1004858)・[Silverman、式 (6) および第4節](https://arxiv.org/pdf/math/0407415#page=9)・[固定曲線の個数評価と使用文献](A066023-fixed-curve-count.md)
 
@@ -61,6 +61,10 @@ lake comparator は補助命題の証明項の相違で失敗している。外�
   以下 \(h\) はこの絶対対数高さで、有理点の原始整数座標では最大絶対値の自然対数である。
 
 ## 六直線だけの証明
+
+[Lean での証明](A066023-vojta-lean-routes.md)は有理数体上で `jointRadicalBound` を特殊化し、
+[素数を一度ずつ数える等式](joint-radical/JointArithmetic.lean)と[例外式の引き戻し](joint-radical/IntermediateCurve.lean)を含む。
+以下では幾何を使う紙上の別証明を記す。四項の higher abc からの導出も紙上である。
 
 \(Y=\mathbf P^1_{\mathbb Q}\times\mathbf P^1_{\mathbb Q}\) に座標 \(x,y\) を取り、
 \(H_x,H_y\) をそれぞれの無限遠因子、\(H=H_x+H_y\) とする。

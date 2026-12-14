@@ -6,7 +6,7 @@ $$1<n<m<n^3,\qquad n^7+1\mid m^7+1 .$$
 
 The conjecture says there are none.
 
-**Status: paper arguments, not refereed. Only the part named below is formalized in Lean.** It depends on the truncated Vojta inequality that OpenAI published with a Lean proof on 12 December 2026. It does **not** prove the conjecture, and it does not show that the exceptions are finite in number.
+**Status (updated 14 December 2026, evening): two statements are now checked in Lean against OpenAI's own proof, with no external hypothesis left: every intermediate solution lies on one fixed curve, and the H1 branch has finitely many candidates. The count $O(N^{1/10})$ still rests on paper proofs. Nothing here is refereed.** Everything depends on theorems that OpenAI published with Lean proofs on 12 December 2026. Nothing here proves the conjecture or shows that the exceptions are finite in number.
 
 ## Result
 
@@ -22,6 +22,26 @@ Assume OpenAI's theorem [`truncated_height_inequality`](https://github.com/opena
 The polynomial $P$, the implied constants and $L$ are not computed.
 
 The full argument is in [proofs/A066023-vojta-density.md](proofs/A066023-vojta-density.md) (in Japanese, like the other notes here).
+
+## Lean verification from OpenAI's `jointRadicalBound`
+
+Added 14 December 2026. OpenAI's repository contains, at the same commit, the theorem [`jointRadicalBound`](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/NumberTheory/Vojta/Unbounded/LinearForms/Bounds.lean#L23-L28), a bound for points on a product of marked lines in which a prime dividing several coordinates is counted once. Specialized to $\mathbb Q$ and two coordinates it gives the six-line inequality directly for integers, with no schemes, heights on surfaces or counting models to match.
+
+[proofs/joint-radical/JointResults.lean](proofs/joint-radical/JointResults.lean) imports OpenAI's proof and states three theorems with no hypothesis about any external result:
+
+| Theorem | Statement |
+|---|---|
+| `sixLines` | there are a nonzero $P\in\mathbb Q[x,y]$ and a constant $B$ such that for all $n,m\ge2$ with $P(-n^7,-m^7)\ne0$: $\tfrac{13}{14}\cdot7(\log n+\log m)\le\log\operatorname{rad}\big(nm(n^7+1)(m^7+1)\big)+B$ |
+| `intermediate_on_curve` | there is a nonzero $Q\in\mathbb Q[X,Y]$ with $Q(n,m)=0$ for every intermediate solution |
+| `h1_finite` | the set of H1 candidates $(n,t)$ is finite |
+
+`h1_finite` maps a candidate to the intermediate solution $m=(n+1)t-1$, pulls the curve back to one integer polynomial in $(n,t)$, and applies the exceptional-curve bound described in the next section. This route does not use the 18-point blow-up.
+
+What was run: OpenAI's 648 modules up to `Bounds.lean` were compiled with Lean 4.34.1 and Mathlib `d13f23b7`, then the 46 files `proofs/A066023Output*.lean` and the 8 files in `proofs/joint-radical/`. [certificates/a066023-joint-axioms.txt](certificates/a066023-joint-axioms.txt) records `#print axioms` for 320 theorems, including `jointRadicalBound` itself: only `propext`, `Classical.choice` and `Quot.sound`. [certificates/a066023-joint-archives.sha256](certificates/a066023-joint-archives.sha256) lists the hashes of the downloaded toolchain and sources. [proofs/A066023-vojta-lean-routes.md](proofs/A066023-vojta-lean-routes.md) explains the proof and the build. For Lean 4.34.1 one lemma name in `A066023OutputMarks.lean` changes (`prod_le_prod` to `prod_le_prod₀`); the file here is the 4.33.1 version.
+
+`verify_a066023_joint_radical.py` is the script that did this. Like the other verification script it needs helper modules of the working directory that are not in this extract, so it documents the procedure and does not run as is. The build has been run once, on one machine, by the AI agent that wrote the proofs. An independent rebuild would be welcome.
+
+Limits. The constants $B$, the polynomials $P$ and $Q$, and any bound on $n$ are only shown to exist. The trust placed in OpenAI's proof is now confined to one arithmetic theorem about integers, whose kernel check we reran; it has still not been reviewed by human mathematicians. H1 remains open.
 
 ## The six-line argument
 
@@ -47,7 +67,7 @@ On a fixed curve $P(n,m)=0$, Siegel's theorem reduces the intermediate solutions
 
 ## Second result: the H1 branch has finitely many candidates
 
-Added 14 December 2026. Same status as above: it depends on OpenAI's theorem and on a paper-level application. **H1 itself remains open**: this does not show that there are no candidates.
+Added 14 December 2026. **H1 itself remains open**: this does not show that there are no candidates. The finiteness is now verified in Lean by the route of the section above; the geometric argument in part 1 below is an independent paper proof of the same statement.
 
 Write $F=\Phi_{14}$ and $s_i(X)=\sum_{j<i}(-X)^j$. An **H1 candidate** is a pair of integers with
 
@@ -84,8 +104,8 @@ python3 -m unittest discover -s tests -p 'test_three_block_vojta.py'
 ## What this depends on
 
 1. **OpenAI's theorem.** The Lean proof passed kernel replay in Andrew Sutherland's [independent check](https://math.mit.edu/~drew/vojta/). `lake comparator` fails there on differing proof terms of auxiliary propositions. That page states that whether the Lean statements say what the paper claims is not settled by those checks. The proof has not been reviewed by human mathematicians. We did not rebuild the external Lean code.
-2. **The application to this problem.** Matching the surface, divisor, heights and counting model to the Lean definitions is done on paper in [proofs/A066023-vojta-density.md](proofs/A066023-vojta-density.md).
-3. **The fixed-curve theorems.** These are paper proofs from 4 December 2026. The classification for input degree at most 5 is in Lean ([proofs/A066023PolynomialSmall.lean](proofs/A066023PolynomialSmall.lean)); degrees 6 to 9 are paper arguments with $7$-adic disks.
+2. **The application to this problem.** For the existence of the curve and for H1 finiteness this is now done in Lean (see above). The geometric versions, which match surfaces, divisors, heights and counting models to the Lean definitions, remain paper arguments.
+3. **The fixed-curve theorems, needed for the count $O(N^{1/10})$, density 1 and the perfect powers.** These are paper proofs from 4 December 2026. The classification for input degree at most 5 is in Lean ([proofs/A066023PolynomialSmall.lean](proofs/A066023PolynomialSmall.lean)); degrees 6 to 9 are paper arguments with $7$-adic disks.
 
 Before 14 December the same conclusions were conditional on Vojta's conjecture for the 49-point blow-up.
 
@@ -100,6 +120,7 @@ Before 14 December the same conclusions were conditional on Vojta's conjecture f
 - `proofs/A066023-vojta-density.md`: the main note.
 - `proofs/A066023-fixed-curve-*.md`, `proofs/A066023-profinite-density.md`: counting on a fixed curve.
 - `proofs/A066023-degree-*.md`, `A066023-polynomial.md`, `A066023-pell-families.md` and the remaining notes: the classification of polynomial and unit-power families that the count uses, with their direct supporting notes.
+- `proofs/joint-radical/*.lean`, `proofs/A066023-vojta-lean-routes.md`: the Lean proofs from `jointRadicalBound` and their description.
 - `proofs/A066023-three-block-*.md`, `proofs/A066023Output*.lean`: the H1 finiteness note and the Lean proof of the exceptional-curve bound.
 - The other `proofs/*.lean` and `A066023Denominator.lean`: Lean sources cited by the 4 December notes. They are included as written and were not rebuilt for this release.
 - `check_*.py`, `tests/`, `certificates/`: arithmetic checks.
