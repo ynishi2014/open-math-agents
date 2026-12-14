@@ -1,0 +1,11 @@
+H1 labels 31
+Reduced cubic maxima (degree, weight, norm) 7 9 53
+Data sizes, plane and ruled surface 1152 8
+Modulus units F chart (5, 3, 3)
+Modulus units G chart (13, 8, 3)
+Modulus units fibre infinity (21, 22, 4)
+Modulus units base infinity (13, 15, 3)
+Modulus units corner (15, 16, 4)
+Top of G and inner exponent of B 590490000000000000000 200000000000000000000
+Lambda scale 262144
+Checks only, no external proof verification or tower expansion

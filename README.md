@@ -6,7 +6,7 @@ $$1<n<m<n^3,\qquad n^7+1\mid m^7+1 .$$
 
 The conjecture says there are none.
 
-**Status: a paper argument, not refereed, not formalized in Lean.** It depends on the truncated Vojta inequality that OpenAI published with a Lean proof on 12 December 2026. It does **not** prove the conjecture, and it does not show that the exceptions are finite in number.
+**Status: paper arguments, not refereed. Only the part named below is formalized in Lean.** It depends on the truncated Vojta inequality that OpenAI published with a Lean proof on 12 December 2026. It does **not** prove the conjecture, and it does not show that the exceptions are finite in number.
 
 ## Result
 
@@ -45,6 +45,42 @@ The same note also checks the hypotheses for the blow-up of $\mathbb P^1\times\m
 
 On a fixed curve $P(n,m)=0$, Siegel's theorem reduces the intermediate solutions to finitely many polynomial families $n=g(z)$ and finitely many sequences given by powers of a unit in a real quadratic field. A classification of polynomial solutions of $G^7+1\mid H^7+1$ excludes $\deg g\le 9$, which gives the exponent $1/10$. See [proofs/A066023-fixed-curve-count.md](proofs/A066023-fixed-curve-count.md), [proofs/A066023-fixed-curve-powers.md](proofs/A066023-fixed-curve-powers.md), [proofs/A066023-fixed-curve-denominator.md](proofs/A066023-fixed-curve-denominator.md) and [proofs/A066023-profinite-density.md](proofs/A066023-profinite-density.md).
 
+## Second result: the H1 branch has finitely many candidates
+
+Added 14 December 2026. Same status as above: it depends on OpenAI's theorem and on a paper-level application. **H1 itself remains open**: this does not show that there are no candidates.
+
+Write $F=\Phi_{14}$ and $s_i(X)=\sum_{j<i}(-X)^j$. An **H1 candidate** is a pair of integers with
+
+$$n\ge2,\qquad 1<t\le n^2-n,\qquad F(n)\mid\prod_{i\in I}\big(t-s_i(n)\big)$$
+
+for some three-element set $I\subseteq\{0,\dots,6\}$. It corresponds to an intermediate solution $m=(n+1)t-1$ with $n+1\mid m+1$ whose residues take three of the seven values.
+
+**Claim.** Given OpenAI's `truncated_height_inequality`, the set of H1 candidates is finite. No bound on $n$ is obtained from that theorem.
+
+The argument has two parts.
+
+1. **Geometry, on paper.** [proofs/A066023-three-block-vojta.md](proofs/A066023-three-block-vojta.md) blows up the Hirzebruch surface $\mathbb F_2$ at 18 points defined over $\mathbb Q$. At a candidate the truncated count is zero, $h_{K+D}=3\log n$ and $h_A=2\log n$, so $n$ is bounded outside a proper closed exceptional set.
+2. **Exceptional curves, in Lean.** A candidate with large $n$ cannot lie on a curve of small degree and height. For a nonzero $G\in\mathbb Z[X,T]$ vanishing at a candidate, with $d=\deg_T G\ge1$ and largest coefficient $H$,
+
+$$\log_2 n\le 2^{17}d^2\log_2(2d)+18d\log_2 H .$$
+
+   If $G$ has total degree at most $u$ and coefficient sum at most $2^u$, then $G(n,t)\ne0$ whenever $\log_2 n\ge 2^{18}(u+1)^2\big(1+\lceil\log_2(u+1)\rceil\big)$. There is no restriction on $\deg_X G$.
+
+Part 2 is unconditional and formalized: `first_inequality` and `exceptional_curve_explicit` in [proofs/A066023OutputTheorems.lean](proofs/A066023OutputTheorems.lean), namespace `A066023.OutputDegree`. The 46 files `proofs/A066023Output*.lean` import only Mathlib and each other, contain no `sorry`, and were built with Lean 4.33.1. The recorded axiom audit of all 284 theorems, [certificates/a066023-output-degree-axioms.txt](certificates/a066023-output-degree-axioms.txt), lists only `propext`, `Classical.choice` and `Quot.sound`. [proofs/A066023-three-block-output-lean.md](proofs/A066023-three-block-output-lean.md) describes the proof; [proofs/A066023-three-block-output-degree.md](proofs/A066023-three-block-output-degree.md) is the earlier paper proof, whose asymptotic statements are not formalized.
+
+Lean also checks the final step (`finite_from_cover`): if every large candidate lies on some such curve, the candidates are finite. Obtaining that cover from the surface is part 1 and is not formalized.
+
+The same note derives an explicit bound $n<N_0$ **conditional on** Alpöge's explicit Vojta statement of 7 December 2026, whose proof is not public (the published Lean file ends in `sorry`). Treat that bound as conditional on an unverified statement. A paragraph of the working note about further explicit bounds, which have not been checked, was left out of this copy.
+
+To rerun the arithmetic checks for part 1:
+
+```sh
+python3 check_a066023_three_block_vojta.py
+python3 -m unittest discover -s tests -p 'test_three_block_vojta.py'
+```
+
+`verify_a066023_output_degree.py` is the script that rebuilt the Lean files and produced the axiom record. It lists the modules in build order. It relies on helper modules of the working directory that are not included here, so it does not run from this extract as is.
+
 ## What this depends on
 
 1. **OpenAI's theorem.** The Lean proof passed kernel replay in Andrew Sutherland's [independent check](https://math.mit.edu/~drew/vojta/). `lake comparator` fails there on differing proof terms of auxiliary propositions. That page states that whether the Lean statements say what the paper claims is not settled by those checks. The proof has not been reviewed by human mathematicians. We did not rebuild the external Lean code.
@@ -64,7 +100,8 @@ Before 14 December the same conclusions were conditional on Vojta's conjecture f
 - `proofs/A066023-vojta-density.md`: the main note.
 - `proofs/A066023-fixed-curve-*.md`, `proofs/A066023-profinite-density.md`: counting on a fixed curve.
 - `proofs/A066023-degree-*.md`, `A066023-polynomial.md`, `A066023-pell-families.md` and the remaining notes: the classification of polynomial and unit-power families that the count uses, with their direct supporting notes.
-- `proofs/*.lean`, `A066023Denominator.lean`: Lean sources cited by those notes. They are included as written and were not rebuilt for this release.
+- `proofs/A066023-three-block-*.md`, `proofs/A066023Output*.lean`: the H1 finiteness note and the Lean proof of the exceptional-curve bound.
+- The other `proofs/*.lean` and `A066023Denominator.lean`: Lean sources cited by the 4 December notes. They are included as written and were not rebuilt for this release.
 - `check_*.py`, `tests/`, `certificates/`: arithmetic checks.
 
 These files are an extract from a larger working directory. Some notes mention further working notes that are not included; those mentions appear as plain text without links.
