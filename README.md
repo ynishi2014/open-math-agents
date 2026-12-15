@@ -121,6 +121,29 @@ python3 -m unittest discover -s tests -p 'test_three_block_vojta.py'
 
 `verify_a066023_output_degree.py` is the script that rebuilt the Lean files and produced the axiom record. It lists the modules in build order. It relies on helper modules of the working directory that are not included here, so it does not run from this extract as is.
 
+## H1: where things stand, and a dead end
+
+Added 15 December 2026 (afternoon). Two facts about the H1 branch, of very different kinds.
+
+**No H1 candidate up to $2^{124}$.** There is no $(n,t,I)$ as in H1 with
+$2\le n\le N_*=21350732745757035300816798744559737964$ (a little above $2^{124}$).
+This does not use Vojta-type results. It is a computation: the slope $t/n^2$ is covered by 87,446 intervals, each with an integer polynomial certifying that no candidate has its slope there, in exact integer and rational arithmetic in Python. [proofs/A066023-three-block-through21350732745757035300816798744559737964.md](proofs/A066023-three-block-through21350732745757035300816798744559737964.md) describes it and [certificates/a066023-three-block-through124.txt](certificates/a066023-three-block-through124.txt) is the summary log. **The certificates themselves (several hundred MB across the steps) and the checker are not in this extract**, so this cannot be reproduced from here; it is not formalized in Lean. It concerns H1 candidates only, not the whole conjecture.
+
+**An explicit bound exists on paper, and it cannot be brought down by this method.** Reworking the internal lemmas of OpenAI's preprint gives, on paper, an explicit bound for every H1 candidate: $n<T_3(28\cdot10^{16}+256)$, where $T_0(a)=a$, $T_{j+1}(a)=2^{T_j(a)}$. That proof is not included here; it was not checked against the preprint by anyone but the agent that wrote it. [proofs/A066023-three-block-tower-audit.md](proofs/A066023-three-block-tower-audit.md) asks why the bound is a tower and whether the tower can be lowered. Its conclusion is negative:
+
+- Two exponentials come from the design of the preprint's construction itself: exponentially many auxiliary primes, and copying a position index over $N$ digits. One more comes from trading interpolation precision against height.
+- Independently of the choice of primes and of all constants: as long as the construction copies positions over $N$ digits and takes an $m$-fold tensor power, it needs $m\ge 2^N$ and $\log_2 n\ge 2^{N/2}\sqrt{N/(20\log 2)}/4096$. Already $N=50$ forces $\log_2 n>10000$, and the construction needs $N$ in the tens of millions.
+
+So the effective version of the theorem, used this way, cannot meet the computed range. This is a statement about this construction, not about H1. The audit's numerical thresholds can be rechecked with
+
+```sh
+python3 check_a066023_three_block_tower_audit.py | cmp - certificates/a066023-three-block-tower-audit.txt
+```
+
+The audit also records that two families of estimates on the number $k$ of steps of the Euclidean algorithm for $(n^2,t)$ (an upper bound for $\log_2 n$ for each fixed $k\le 14$, and $k>(L/\log_2 2L)^{1/4}/10$ with $L=\log_2 n$) point the same way and cannot contradict each other: a contradiction would need $\log_2 n\le 0.347\,k$ from the first family, against about $3\cdot10^{7}k$ now. Those estimates are paper proofs and are not included.
+
+**H1 remains open** for $N_*<n$.
+
 ## What this depends on
 
 1. **OpenAI's theorem.** The Lean proof passed kernel replay in Andrew Sutherland's [independent check](https://math.mit.edu/~drew/vojta/). `lake comparator` fails there on differing proof terms of auxiliary propositions. That page states that whether the Lean statements say what the paper claims is not settled by those checks. The proof has not been reviewed by human mathematicians. We did not rebuild the external Lean code.
