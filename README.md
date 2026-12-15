@@ -144,6 +144,34 @@ The audit also records that two families of estimates on the number $k$ of steps
 
 **H1 remains open** for $N_*<n$.
 
+## H1: a conditional exclusion when $\Phi_{14}(n)$ has repeated prime factors
+
+Added 15 December 2026 (evening). **This section assumes theorems from two OpenAI manuscripts of 14 December 2026 that have no Lean formalization**, at [openai/math commit d8a83e9](https://github.com/openai/math/commit/d8a83e95f2784780115951f4e26343f0de305676): *The Erdős–Mollin–Walsh conjecture and gaps in powerful progressions* and *Absolute spectral height inequalities on the projective line*. Their repository states that unformalized results may have issues. The application below is a paper derivation written by an AI agent a few hours after the manuscripts appeared; it has been read but not checked by anyone else.
+
+Write $F(n)=\Phi_{14}(n)$, let $U_j$ be the product of the prime powers $p^r\parallel F(n)$ with $1\le r<j$, let $P(d)$ be the product of the primes dividing $d$ exactly once, and $P'$ the product of the primes $p>3$ with $p\parallel n$. Each row below gives a bound on $n$:
+
+| Hypothesis | Bound |
+|---|---:|
+| $P(F(n))\,(P')^2\le n^{1/4}$ | $n<2^{112}$ |
+| $U_3\,(P')^{5/3}\le n^{5/4}$ | $n<2^{98}$ |
+| $U_4\le n^{1/32}$ | $n<2^{118}$ |
+| $U_4=1$ (every prime of $F(n)$ occurs to the fourth power or more) | $n<2^{95}$ |
+| $U_5\le n^{3/16}$ | $n<2^{113}$ |
+
+All five bounds lie below the computed range $N_*>2^{124}$ of the previous section. So, granting the manuscripts and that computation, **no H1 candidate exists for such $n$**, for every index set and every length of the Euclidean algorithm. This is the first case in this project where a bound from above meets the computation from below.
+
+It does not touch the main case. If $F(n)$ is squarefree the inequality says nothing, and $F(n)$ is close to squarefree for most $n$. This is a feature of the method, which like abc-type inequalities charges primes of multiplicity one. **H1 remains open.**
+
+How it is obtained ([proofs/A066023-three-block-spectral-audit.md](proofs/A066023-three-block-spectral-audit.md), in Japanese, with line references into the manuscripts): take $z^{12}=-n^7$ over $\mathbb Q(\sqrt3)$. Since $z^{12}-1=-(n^7+1)$, a prime with $p^r\parallel F(n)$, $r\ge2$, puts $z$ within $p^{-r}$ of exactly one twelfth root of unity. These are the twelve targets of the manuscript's covering, used here at a different point than in the manuscript, so the local computations (first-order coefficients, losses at $2$, $3$ and at primes $p\parallel n$) are redone in the note and are the agent's own. The constants are explicit; no tower appears, because the theorem is used after its auxiliary parameters have been sent to their limits.
+
+The note also records what does not work: taking $t$ as the point with the moving targets $s_i(n)$ (the gain is below the cost of the target heights), fixed rational targets (only one factor is controlled), and projecting $n^7$, $m^7$ separately to the line (the saving of the six-line argument, counting a common prime once, is lost). No explicit bound for the whole conjecture and no bound on the degree of the curve of `intermediate_on_curve` is obtained. A side result for the original conjecture: with $q=(m^7+1)/(n^7+1)$, if $P(q-1)P(q)P(q+1)\le n$ for an H1 candidate then $n<2^{65}$.
+
+The arithmetic of the thresholds (not the theorems) can be rechecked with exact rationals:
+
+```sh
+sed -n '/^```python$/,/^```$/p' proofs/A066023-three-block-spectral-audit.md | sed '1d;$d' | python3 -I -
+```
+
 ## What this depends on
 
 1. **OpenAI's theorem.** The Lean proof passed kernel replay in Andrew Sutherland's [independent check](https://math.mit.edu/~drew/vojta/). `lake comparator` fails there on differing proof terms of auxiliary propositions. That page states that whether the Lean statements say what the paper claims is not settled by those checks. The proof has not been reviewed by human mathematicians. We did not rebuild the external Lean code.
