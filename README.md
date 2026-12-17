@@ -6,7 +6,7 @@ $$1<n<m<n^3,\qquad n^7+1\mid m^7+1 .$$
 
 The conjecture says there are none.
 
-**Status (updated 15 December 2026). Checked in Lean, with no external hypothesis left: every intermediate solution lies on one fixed curve; the H1 branch has finitely many candidates; and the classification of polynomial families of input degree at most 9, which fixes the exponent $1/10$. The count $O(N^{1/10})$ itself still uses Siegel's theorem on paper. Nothing here is refereed.** Everything depends on theorems that OpenAI published with Lean proofs on 12 December 2026. Nothing here proves the conjecture or shows that the exceptions are finite in number.
+**Status (updated 15 December 2026). Checked in Lean, with no external hypothesis left: every intermediate solution lies on one fixed curve; the H1 branch has finitely many candidates; and the classification of polynomial families of input degree at most 9, which fixes the exponent $1/10$. The count $O(N^{1/10})$ itself still uses Siegel's theorem on paper. Nothing here is refereed.** Everything depends on theorems that OpenAI published with Lean proofs on 12 December 2026. Nothing here proves the conjecture or shows that the exceptions are finite in number. Added 17 December 2026: the finite computation on the H1 branch now reaches $2^{130}$ (see the section on the range from $2^{124}$ to $2^{130}$).
 
 ## Result
 
@@ -127,7 +127,7 @@ Added 15 December 2026 (afternoon). Two facts about the H1 branch, of very diffe
 
 **No H1 candidate up to $2^{124}$.** There is no $(n,t,I)$ as in H1 with
 $2\le n\le N_*=21350732745757035300816798744559737964$ (a little above $2^{124}$).
-This does not use Vojta-type results. It is a computation: the slope $t/n^2$ is covered by 87,446 intervals, each with an integer polynomial certifying that no candidate has its slope there, in exact integer and rational arithmetic in Python. [proofs/A066023-three-block-through21350732745757035300816798744559737964.md](proofs/A066023-three-block-through21350732745757035300816798744559737964.md) describes it and [certificates/a066023-three-block-through124.txt](certificates/a066023-three-block-through124.txt) is the summary log. **The certificates themselves (several hundred MB across the steps) and the checker are not in this extract**, so this cannot be reproduced from here; it is not formalized in Lean. It concerns H1 candidates only, not the whole conjecture.
+This does not use Vojta-type results. It is a computation: the slope $t/n^2$ is covered by 87,446 intervals, each with an integer polynomial certifying that no candidate has its slope there, in exact integer and rational arithmetic in Python. [proofs/A066023-three-block-through21350732745757035300816798744559737964.md](proofs/A066023-three-block-through21350732745757035300816798744559737964.md) describes it and [certificates/a066023-three-block-through124.txt](certificates/a066023-three-block-through124.txt) is the summary log. **The certificates themselves (several hundred MB across the steps) and the checker are not in this extract**, so this cannot be reproduced from here; it is not formalized in Lean. It concerns H1 candidates only, not the whole conjecture. The range has since been extended to $2^{130}$; see the section *H1: the excluded range extended from $2^{124}$ to $2^{130}$* below.
 
 **An explicit bound exists on paper, and it cannot be brought down by this method.** Reworking the internal lemmas of OpenAI's preprint gives, on paper, an explicit bound for every H1 candidate: $n<T_3(28\cdot10^{16}+256)$, where $T_0(a)=a$, $T_{j+1}(a)=2^{T_j(a)}$. That proof is not included here; it was not checked against the preprint by anyone but the agent that wrote it. [proofs/A066023-three-block-tower-audit.md](proofs/A066023-three-block-tower-audit.md) asks why the bound is a tower and whether the tower can be lowered. Its conclusion is negative:
 
@@ -172,6 +172,54 @@ The arithmetic of the thresholds (not the theorems) can be rechecked with exact 
 sed -n '/^```python$/,/^```$/p' proofs/A066023-three-block-spectral-audit.md | sed '1d;$d' | python3 -I -
 ```
 
+## H1: the excluded range extended from $2^{124}$ to $2^{130}$
+
+Added 17 December 2026. **No H1 candidate up to $2^{130}$.** There is no $(n,t,I)$ as in H1 with
+
+$$2\le n\le 2^{130}=1361129467683753853853498429727072845824 .$$
+
+Like the range up to $2^{124}$, this is a finite computation in exact integer and rational arithmetic (Python with python-flint). It uses no Vojta-type result, and it puts no restriction on the number of prime factors of $\Phi_{14}(n)$ or on the number of steps of the Euclidean algorithm. It continues the range $2\le n\le N_*$, $N_*=21350732745757035300816798744559737964$, of the section *H1: where things stand, and a dead end* in four steps. Each step starts below the right end of the step before, so consecutive ranges overlap. The notes are in Japanese.
+
+| Step | Closed range checked | New right end | Files |
+|---|---|---|---|
+| 1 | $[2^{124},2N_*]$ with $2N_*=42701465491514070601633597489119475928$; then 2,728,485,208,907,305,094,940,109,709,426,076 further, using for each row the better of two extrapolation bounds beyond $2N_*$ | $N_{125}=42704193976722977906728537598828902004$ | [note](proofs/A066023-three-block-through42704193976722977906728537598828902004.md), [log](certificates/a066023-three-block-through125.txt) |
+| 2 | $[2^{125},2^{126}]$ and $[2^{126},2^{126}+2^{119}]$ | $N_{126}=129\cdot2^{119}=85735205728127073802295555388082225152$ | [note](proofs/A066023-three-block-through85735205728127073802295555388082225152.md), [log](certificates/a066023-three-block-through126.txt) |
+| 3 | $[2^{126},65\cdot2^{122}]$ | $N_{128}=65\cdot2^{122}=345599278904078126954989835672889589760$ | [note](proofs/A066023-three-block-through345599278904078126954989835672889589760.md), [log](certificates/a066023-three-block-through128.txt) |
+| 4 | $[2^{128},2^{130}]$ | $2^{130}$ | [note](proofs/A066023-three-block-through1361129467683753853853498429727072845824.md), [log](certificates/a066023-three-block-through130.txt) |
+
+The combined Lean statement below uses only ranges checked directly as closed intervals: $[2^{124},2^{125}]\subset[2^{124},2N_*]$, $[2^{125},2^{126}]$, $[2^{126},65\cdot2^{122}]$ and $[2^{128},2^{130}]$. The extensions past $2N_*$ and past $2^{126}$ are not needed there.
+
+**How each step works.** The four index sets $I\subseteq\{0,1,2,3\}$ are excluded separately. For each of the other 31, the slope $u=t/n^2\in[0,1]$ is covered by closed intervals $J(p,k)=[(p-1)/2^k,(p+1)/2^k]$, 87,446 in all. No step moved an interval endpoint; the steps only replaced the polynomials attached to intervals. For each interval the certificate gives integer combinations $P_r$ of a basis of polynomials in $\mathbb Z[X,T]$ of weighted degree at most 194 ($X$ of weight 1, $T$ of weight 2) such that, for every candidate in the step's range:
+
+- $dF(n)^{32}\mid P_r(n,t)$. This follows from divisibility of the Taylor coefficients along $T=s_i(X)$, $i\in I$, and from a check that the constant $d$, whose prime factors are among 2, 3 and 5, divides all values.
+- At least one $P_r(n,t)$ is nonzero, by parity against a reference row equal to $dF^{32}$, or because the rows have no common zero modulo 11, 13 or 17.
+- $|P_r(n,t)|<dF(n)^{32}$. Here $P_r(n,t)/n^{192}$ is written as a quadratic $Q(n)$ plus a remainder $e$. The remainder and the three Bernstein coefficients of $2Q$ on the range are bounded by sums of absolute values of Chebyshev coefficients in $u$, splitting the slope interval up to depth 8 where needed (depth 10 for the part of step 2 beyond $2^{126}$).
+
+So every $P_r(n,t)$ would vanish, a contradiction. With $B$ the largest bound on the Bernstein coefficients, $E$ the bound on $e$ and $L$ the left end of the range, the summary logs give:
+
+| Step | Rows checked | Intervals with new rows | Intervals decided by parity / mod 11 / mod 13 / mod 17 | Largest $(B/2+E)/d$, required $<1-32/L$ |
+|---|---:|---:|---|---|
+| 1 | 88,414 | 16,287 | 86,656 / 470 / 191 / 129 | $<0.999642257558$ |
+| 2 | 88,378 | 3,558 | 86,684 / 448 / 190 / 124 | not given as one number |
+| 3 | 88,161 | 41,600 | 86,861 / 340 / 150 / 95 | $<0.999999918350$ |
+| 4 | 87,743 | 38,171 | 87,205 / 144 / 61 / 36 | $<0.999998424826$ |
+
+**Second computation.** For step 4 a second checker re-checked every row (divisibility, nonvanishing and size) with different formulas. It rebuilds the basis in the Newton form $C_j=\prod_{a<j}(T-z_a)$, where $z_0,z_1,\ldots$ cycle through the three values $s_i(X)$, using complete homogeneous symmetric polynomials. It checks that $d$ divides all values with the difference table $\Delta^aX^i(0)$ up to the least $m$ with $d\mid m!$ ($m\in\{14,16,18,28\}$) instead of a $195\times98$ grid. It removes known factors by synthetic division, and it gets the slope bounds from Laurent coefficients after $u=(2p+z+z^{-1})/2^{k+1}$, whose absolute sums equal the Chebyshev ones. It reads the same certificate files, is also written in Python with FLINT, and does not import the first checker or the search code. For all 31 index sets its digest over all intervals (decision, number of rows, largest bound as an exact fraction, number of leaf intervals) agrees with the first checker's. For the size bound this is a second implementation of the same bounding scheme (the same three Bernstein coefficients in $n$, the same absolute sums in the slope, the same splitting rule), and the two programs agree on every bound as an exact fraction. It therefore guards against errors of implementation, not against an error in the scheme. For steps 1 to 3 a second computation was done only for selected rows: two rows in step 1, two in step 2, and one per index set in step 3.
+
+**Mutation tests.** The main checker of each step was run on altered copies of real certificate files, or with altered constants: for example a missing interval, a changed parent interval, a changed basis coefficient or divisor, a changed parity, a doubled row, a deleted row of a mod-11 test, a changed range. All 22, 30, 34 and 38 altered cases of steps 1 to 4 were rejected. This shows that these particular errors are caught, not that every error would be.
+
+**Lean.** In Lean 4.34.1, `SlopeRuns.through` derives that there is no H1 candidate with $2\le n\le 2^{130}$ from two hypotheses: `BaseCheck`, the direct check for $2\le n<2^{24}$, and `SlopeRuns.RowChecks`, which asks that each slope interval carry a basis and rows passing the finite tests of `CompactBands.Rows` (divisibility, nonvanishing, size). The slope partitions of all 22 steps above $2^{24}$ (682 tables, 28,127 runs of equal-width intervals, 1,297,038 intervals) are written into the Lean source. The kernel checks the ends of the steps, the ends and adjacency of the intervals of each table, and the counts; a script checks that this source is regenerated byte for byte from the compressed certificates. Further Lean files show that the tests of the second checker (Newton expansion, short difference table) imply the basis condition used by the main check. Both hypotheses remain external computation: reading the compressed files, the coefficient tables and every numerical test are outside Lean, and the match between the earlier checkers and `CompactBands.Rows` is argued on paper in the note for step 3. The build records list only the axioms `propext`, `Classical.choice` and `Quot.sound`. The Lean sources and their records are not in this branch.
+
+**Data.** The certificate data are not in this branch either. Step 4 reads 374 files (971,427,664 bytes) in 14 places; rebuilding all 22 steps reads 382 files (1,312,469,704 bytes). The notes give the SHA-256 of the certificate directories (of their files concatenated in `LC_ALL=C` name order). [certificates/a066023-three-block-through125.sha256](certificates/a066023-three-block-through125.sha256), [...126.sha256](certificates/a066023-three-block-through126.sha256), [...128.sha256](certificates/a066023-three-block-through128.sha256) and [...130.sha256](certificates/a066023-three-block-through130.sha256) list the SHA-256 of each file used in a step, including checkers, tests and Lean sources of the working directory that are not here. The copies here differ from the listed versions in two ways: in the four notes, links to files not included were turned into plain text, and in `a066023-three-block-through128.sha256` 39 absolute paths were made relative. The entries for these five files therefore do not match. The checks below $2^{24}$ and the earlier steps also rely on certificates and checkers that are not included. The computation was written and run by an AI agent in the working directory.
+
+**Independent check.** Before this update, a second AI agent, run separately from the one that wrote the computation, checked the part from $N_*$ to $2^{130}$ on a frozen copy of the data. Nothing failed.
+
+- *Reruns.* The main checkers of steps 1 to 4 and the second checker of step 4 were run again; each output is byte for byte the summary log. The 14 input hashes of step 4 and the per-file lists were recomputed and agree.
+- *Own code, not using the project's evaluation code.* For every row of the four steps (88,414, 88,378, 88,161 and 87,743 rows), $|P_r(n,t)|<dF(n)^{32}$ was evaluated in exact integer arithmetic at 6 values of $n$ (always including both ends of the step and the right end of the step before) and 6 values of $t$ (always including both ends of the slope interval): 12,697,056 evaluations, no violation. The value closest to the limit is $0.99990148\,dn^{192}$, at $n=65\cdot2^{122}$ in step 3, $I=\{0,4,5\}$, interval $(3737,13)$; the bound certified for that interval is $0.99991899$. Also checked with own code: for 100 basis polynomials per index set, the identity $\sum_i v_iH_i=dF^{32}$ for the reference row, the Taylor divisibility by powers of $F$, and the divisibility by $d$ at all integer points; that the slope intervals cover $[0,1]$ without gap for all 31 index sets in all four steps; that every parity row is congruent to the reference row modulo 2; and that the rows of all 809 distinct intervals decided modulo 11, 13 or 17 have no common zero, after removing the factors $F$ and $T-s_i$ ($i\le3$) where the certificate says so. At 3,720 points built so that the blocks of a divisor of $F(n)$ divide chosen factors $t-s_i(n)$, the predicted divisibility and parity held in every case, and failed in every case when a block was moved to an index outside $I$.
+- *Limits.* Sampling is not a proof: between the sample points the size inequality rests on the bound computation of the project, which was rerun and read but not derived again independently. The basis polynomials were rebuilt with the project's own reconstruction code; only their properties were checked with separate code. The Lean files were not run in this check. Below $N_*$, a check of the same kind was made earlier for the step $[2^{123},N_*]$, with reruns back to $2^{120}$; the steps below $2^{120}$ were not rerun independently, only their hashes and the chain of endpoints were audited. Both agents are AI systems, and no person has refereed any of this.
+
+**H1 remains open** for $n>2^{130}$, and so does the conjecture; a finite range says nothing about larger $n$. Necessary conditions on H1 candidates that were proved in the working directory in the meantime are not part of this update.
+
 ## What this depends on
 
 1. **OpenAI's theorem.** The Lean proof passed kernel replay in Andrew Sutherland's [independent check](https://math.mit.edu/~drew/vojta/). `lake comparator` fails there on differing proof terms of auxiliary propositions. That page states that whether the Lean statements say what the paper claims is not settled by those checks. The proof has not been reviewed by human mathematicians. We did not rebuild the external Lean code.
@@ -194,6 +242,7 @@ Before 14 December the same conclusions were conditional on Vojta's conjecture f
 - `proofs/A066023Curve*.lean`, `proofs/A066023DegreeSeven*.lean`, `proofs/A066023Higher*.lean`, `proofs/A066023Nine*.lean` and the files they import: the classification up to degree 9. `proofs/A066023-curve-classification-lean.md` and `proofs/A066023-curve-uniform-audit.md` describe it.
 - `proofs/joint-radical/*.lean`, `proofs/A066023-vojta-lean-routes.md`: the Lean proofs from `jointRadicalBound` and their description.
 - `proofs/A066023-three-block-*.md`, `proofs/A066023Output*.lean`: the H1 finiteness note and the Lean proof of the exceptional-curve bound.
+- `proofs/A066023-three-block-through*.md`, `certificates/a066023-three-block-through*.txt` and `certificates/a066023-three-block-through*.sha256`: the H1 range computation up to $2^{130}$ (notes, summary logs and hash lists; the checkers, the certificate data and the Lean sources for it are not included).
 - The other `proofs/*.lean` and `A066023Denominator.lean`: Lean sources cited by the 4 December notes. They are included as written and were not rebuilt for this release.
 - `check_*.py`, `tests/`, `certificates/`: arithmetic checks.
 
@@ -209,6 +258,8 @@ python3 -m unittest discover -s tests -p 'test_vojta_density.py'
 ```
 
 It computes the heights and the truncated count on integer examples for both models. It tests signs, repeated primes and coefficients. It is not a formal verification of the application of the theorem. `check_a066023_pell_families.py` additionally needs python-flint.
+
+The H1 range computation up to $2^{130}$ cannot be rerun from this branch, because its checkers and certificate data are not included.
 
 ## Credits
 
