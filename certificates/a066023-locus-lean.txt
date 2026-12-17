@@ -1,0 +1,23 @@
+Lean 4.34.1 | mathlib d13f23b723b8a846827a245b89c10fc7d3f11612
+openai/math 0a7d702ba75db81ba09de7600adeefcd637588c1
+652 modules | 20 axiom reports | reuse OAI: False
+'OAI.NumberTheory.Vojta.Unbounded.LinearForms.jointRadicalBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Joint.nat_abv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Joint.unmarked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Joint.local_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Joint.height_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Joint.height_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Joint.mean_eq_log_rad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Joint.sixLines_of_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Joint.rad_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Joint.rad_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Joint.log_rad_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Joint.small_off_curve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Joint.flipSigns_twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Joint.pull_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Joint.pull_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Joint.verticals_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Joint.verticals_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Joint.onCurve_of_sixLines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Joint.onCurve_of_joint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.Joint.intermediate_fixed_locus' depends on axioms: [propext, Classical.choice, Quot.sound]

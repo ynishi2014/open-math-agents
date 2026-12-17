@@ -6,7 +6,7 @@ $$1<n<m<n^3,\qquad n^7+1\mid m^7+1 .$$
 
 The conjecture says there are none.
 
-**Status (updated 15 December 2026). Checked in Lean, with no external hypothesis left: every intermediate solution lies on one fixed curve; the H1 branch has finitely many candidates; and the classification of polynomial families of input degree at most 9, which fixes the exponent $1/10$. The count $O(N^{1/10})$ itself still uses Siegel's theorem on paper. Nothing here is refereed.** Everything depends on theorems that OpenAI published with Lean proofs on 12 December 2026. Nothing here proves the conjecture or shows that the exceptions are finite in number. Added 17 December 2026: the finite computation on the H1 branch now reaches $2^{130}$ (see the section on the range from $2^{124}$ to $2^{130}$).
+**Status (updated 18 December 2026). Checked in Lean, with no external hypothesis left: every intermediate solution lies on one fixed curve; the H1 branch has finitely many candidates; and the classification of polynomial families of input degree at most 11, which fixes the exponent $1/12$. Also checked in Lean: the count $O(N^{1/12})$ follows from a finite cover of each fixed curve by pieces of the kind Siegel's theorem gives. That cover is still constructed on paper, so the count $O(N^{1/12})$ itself still uses Siegel's theorem on paper. Nothing here is refereed.** Everything except the H1 range computation and the side result on the second solution depends on theorems that OpenAI published with Lean proofs on 12 December 2026. Nothing here proves the conjecture or shows that the exceptions are finite in number. The finite computation on the H1 branch reaches $2^{130}$ (see the section on the range from $2^{124}$ to $2^{130}$). Added 18 December 2026: an infinite family of inputs $n$ with two solutions below $n^5$, proved in Lean from Mathlib alone (see *A side result: the second solution*); it is not a counterexample to the conjecture.
 
 ## Result
 
@@ -14,14 +14,15 @@ Assume OpenAI's theorem [`truncated_height_inequality`](https://github.com/opena
 
 | Statement | Result |
 |---|---|
-| Number of $n\le N$ with $a(n)\ne n^3$ | $O(N^{1/10})$ |
+| Number of $n\le N$ with $a(n)\ne n^3$ | $O(N^{1/12})$ |
+| Number of intermediate solutions with $n\le N$ | $O(N^{1/12})$ |
 | Natural density of $n$ with $a(n)=n^3$ | $1$ |
 | Perfect powers | there is $L$ such that $a(b^k)=b^{3k}$ for all integers $b\ge2$ and $k>L$ |
 | Intermediate solutions with $n+1\mid m+1$, $n\le N$ | $O(\log N)$ |
 
 The polynomial $P$, the implied constants and $L$ are not computed.
 
-The full argument is in [proofs/A066023-vojta-density.md](proofs/A066023-vojta-density.md) (in Japanese, like the other notes here).
+The full argument is in [proofs/A066023-vojta-density.md](proofs/A066023-vojta-density.md) (in Japanese, like the other notes here), written for the exponent $1/10$. [proofs/A066023-twelfth.md](proofs/A066023-twelfth.md) gives the argument for the exponent $1/12$ and says which steps are in Lean.
 
 ## Lean verification from OpenAI's `jointRadicalBound`
 
@@ -39,13 +40,13 @@ Added 14 December 2026. OpenAI's repository contains, at the same commit, the th
 
 What was run: OpenAI's 648 modules up to `Bounds.lean` were compiled with Lean 4.34.1 and Mathlib `d13f23b7`, then the 46 files `proofs/A066023Output*.lean` and the 8 files in `proofs/joint-radical/`. [certificates/a066023-joint-axioms.txt](certificates/a066023-joint-axioms.txt) records `#print axioms` for 320 theorems, including `jointRadicalBound` itself: only `propext`, `Classical.choice` and `Quot.sound`. [certificates/a066023-joint-archives.sha256](certificates/a066023-joint-archives.sha256) lists the hashes of the downloaded toolchain and sources. [proofs/A066023-vojta-lean-routes.md](proofs/A066023-vojta-lean-routes.md) explains the proof and the build. For Lean 4.34.1 one lemma name in `A066023OutputMarks.lean` changes (`prod_le_prod` to `prod_le_prod₀`); the file here is the 4.33.1 version.
 
-`verify_a066023_joint_radical.py` is the script that did this. Like the other verification script it needs helper modules of the working directory that are not in this extract, so it documents the procedure and does not run as is. The build has been run once, on one machine, by the AI agent that wrote the proofs. An independent rebuild would be welcome.
+`verify_a066023_joint_radical.py` is the script that did this. Its helper modules are included since 18 December 2026 (see *Reproduction*), but this full run has not been repeated from the files of this branch. The build has been run once, on one machine, by the AI agent that wrote the proofs. An independent rebuild would be welcome.
 
 Limits. The constants $B$, the polynomials $P$ and $Q$, and any bound on $n$ are only shown to exist. The trust placed in OpenAI's proof is now confined to one arithmetic theorem about integers, whose kernel check we reran; it has still not been reviewed by human mathematicians. H1 remains open.
 
-## Lean verification of the classification up to input degree 9
+## Lean verification of the classification up to input degree 11
 
-Added 15 December 2026. The exponent $1/10$ comes from this statement, for $1\le d\le 9$:
+Added 15 December 2026 for degrees up to 9; extended to degrees 10 and 11 on 18 December 2026. The exponent $1/12$ comes from this statement, for $1\le d\le 11$:
 
 > If $G,H\in\mathbb Q[T]$, $\deg G=d$, $\deg H\le 3d$ and $G^7-1\mid H^7-1$, then $H\in\{1,G,G^2,G^3\}$.
 
@@ -53,9 +54,15 @@ Degrees up to 5 were already in Lean. Degrees 6 to 9 were paper proofs with $7$-
 
 The same file proves the consequence used by the count: if $f^7+1=(g^7+1)h$ in $\mathbb Q[T]$ and the rational points with $1<g(z)<f(z)<g(z)^3$ are unbounded, then $\deg f\le 3\deg g$ and $\deg g\ge 10$. `curve_finite_pairs_through_nine` states it for integer pairs: for fixed $g,f$ with $\deg g\le 9$, only finitely many intermediate solutions have the form $(g(z),f(z))$ with $z$ rational.
 
-Record: 129 files, built with Lean 4.33.1; `#print axioms` on 503 theorems in [certificates/a066023-curve-lean.txt](certificates/a066023-curve-lean.txt) shows only `propext`, `Classical.choice` and `Quot.sound`; no `sorry`, no `native_decide`. [proofs/A066023-curve-classification-lean.md](proofs/A066023-curve-classification-lean.md) describes the proofs. As with the other parts, the build was run once, by the agent that wrote it, and `verify_a066023_curve.py` needs helper modules that are not in this extract.
+Record for degrees up to 9 (15 December): 129 files, built with Lean 4.33.1; `#print axioms` on 503 theorems in [certificates/a066023-curve-lean.txt](certificates/a066023-curve-lean.txt) shows only `propext`, `Classical.choice` and `Quot.sound`; no `sorry`, no `native_decide`. [proofs/A066023-curve-classification-lean.md](proofs/A066023-curve-classification-lean.md) describes the proofs.
 
-**Why the count stops at $1/10$.** [proofs/A066023-curve-uniform-audit.md](proofs/A066023-curve-uniform-audit.md) goes through every step of these proofs and records which inequality it uses as a function of $d$. The method stops at $d=10$, and not at one place: the choice of the first disk, the root count when an extra root shares a disk, the derivative comparison, the pigeonhole over the six disks, the $7$-adic precision and the bound on the slope each fall short at $d=10$, typically by one unit. The trace argument, the uniqueness of the nearest centre and the seven-point congruence do not depend on $d$. Whether the classification holds for all $d$ is **not known**. A search over 59,877 inputs $G$ of degree 10 to 14 from six structured families (multiples of $\Phi_7$, compositions, cyclic and Chebyshev types) found no nonstandard $H$; that search does not cover all $G$. To rerun it (needs python-flint):
+**Degrees 10 and 11.** The paper proofs for these two degrees (17 December, not included here) use several finite tables and local-field arguments. The Lean proof reorganizes them for both degrees at once and does not rely on any table computed outside Lean. `classification_degree_ten`, `classification_degree_eleven` and `classify_unity_through_eleven`, which combines them with the theorem for degrees up to 9, are in [proofs/A066023WideTwelfth.lean](proofs/A066023WideTwelfth.lean) (namespace `A066023.Parametric`; the supporting files are `proofs/A066023Wide*.lean`). Each takes only the degree and divisibility hypotheses; no normalization and no integrality of the coefficients is assumed. The consequence used by the count is `degree_floor_twelve`: if fixed $g,f\in\mathbb Q[X]$ give infinitely many intermediate solutions $(g(z),f(z))$ with $z$ rational, then $\deg g\ge 12$. No divisibility or degree bound for the polynomials is assumed there.
+
+Record for degrees up to 11: the 129 earlier modules and 79 new ones (the local import closure of 208 modules, listed in [certificates/a066023-twelfth-public.sha256](certificates/a066023-twelfth-public.sha256)) were rebuilt with Lean 4.33.1 without reusing earlier builds. `#print axioms` on 854 public theorems (503 earlier, 351 new) in [certificates/a066023-wide-lean.txt](certificates/a066023-wide-lean.txt) shows only `propext`, `Classical.choice` and `Quot.sound`; the script rejects sources containing `sorry`, `admit`, `axiom` or `native_decide`. [tests/A066023WideExamples.lean](tests/A066023WideExamples.lean) checks the statements on 8 examples, including the boundary cases $G=X^{11}$, $H=G^3$ and $H=1$. [proofs/A066023-twelfth.md](proofs/A066023-twelfth.md) explains where the classification enters the count; a reading guide to the degree 10 and 11 proof is not included. As with the other parts, the build was run by the agent that wrote the proofs. The helper modules that `verify_a066023_curve.py` and `verify_a066023_wide.py` import are now included (see *Reproduction*).
+
+**Independent check (18 December 2026).** A second AI agent, run separately from the one that wrote the proofs, rebuilt both Lean parts on the same machine through the scripts listed under *Reproduction*: the 208 modules of the classification and the count (757 s), and the 652 modules of the fixed curve, 648 of them OpenAI's (1,060 s). Earlier builds of these modules were not reused; Mathlib itself came from its prebuilt cache. Both outputs are byte for byte the records [certificates/a066023-wide-lean.txt](certificates/a066023-wide-lean.txt) and [certificates/a066023-locus-lean.txt](certificates/a066023-locus-lean.txt). It searched the 208 local files, the four fixed-curve files and the examples for `sorry`, `admit`, `axiom`, `native_decide`, `unsafe`, `implemented_by`, `opaque` and `extern` and found none. It read the top-level statements and the definitions they use, and confirmed three things. `classify_unity_through_eleven` has only the hypotheses $1\le\deg G\le 11$, $\deg H\le 3\deg G$ and $G^7-1\mid H^7-1$; the bound on $\deg H$ is needed, since $H=G^5$ also satisfies the divisibility. `curve_twelfth_from_fixed_locus` has exactly two hypotheses, the fixed curve and the construction of the cover. The first of these agrees, after white space is normalized, with the conclusion of `intermediate_fixed_locus`. Not checked: the proofs inside the 208 files line by line; the content of OpenAI's 648 modules, on whose theorem `jointRadicalBound` the fixed curve rests entirely; a rebuild of Mathlib; an installation from scratch over the network; and the sources cited in the paper construction of the cover. In that paper part it found no error, but noted that the two-pole case over $\mathbb Q$ or an imaginary quadratic field is settled in one line.
+
+**Why the count stops at $1/12$.** [proofs/A066023-curve-uniform-audit.md](proofs/A066023-curve-uniform-audit.md) (15 December) goes through every step of the proofs for degrees 6 to 9 and records which inequality it uses as a function of $d$. That method stops at $d=10$, and not at one place: the choice of the first disk, the root count when an extra root shares a disk, the derivative comparison, the pigeonhole over the six disks, the $7$-adic precision and the bound on the slope each fall short at $d=10$, typically by one unit. The trace argument, the uniqueness of the nearest centre and the seven-point congruence do not depend on $d$. Degrees 10 and 11 were closed by a different count of roots, which the audit does not cover and which does not settle $d=12$. Whether the classification holds for all $d$ is **not known**. A search over 59,877 inputs $G$ of degree 10 to 14 from six structured families (multiples of $\Phi_7$, compositions, cyclic and Chebyshev types) found no nonstandard $H$; that search does not cover all $G$. To rerun it (needs python-flint):
 
 ```sh
 python3 check_a066023_curve_uniform.py | cmp - certificates/a066023-curve-uniform.txt
@@ -83,7 +90,15 @@ The same note also checks the hypotheses for the blow-up of $\mathbb P^1\times\m
 
 ## From one curve to the count
 
-On a fixed curve $P(n,m)=0$, Siegel's theorem reduces the intermediate solutions to finitely many polynomial families $n=g(z)$ and finitely many sequences given by powers of a unit in a real quadratic field. A classification of polynomial solutions of $G^7+1\mid H^7+1$ excludes $\deg g\le 9$, which gives the exponent $1/10$. See [proofs/A066023-fixed-curve-count.md](proofs/A066023-fixed-curve-count.md), [proofs/A066023-fixed-curve-powers.md](proofs/A066023-fixed-curve-powers.md), [proofs/A066023-fixed-curve-denominator.md](proofs/A066023-fixed-curve-denominator.md) and [proofs/A066023-profinite-density.md](proofs/A066023-profinite-density.md).
+On a fixed curve $P(n,m)=0$, Siegel's theorem reduces the intermediate solutions to finitely many polynomial families $n=g(z)$ and finitely many sequences given by powers of a unit in a real quadratic field. A classification of polynomial solutions of $G^7+1\mid H^7+1$ excludes $\deg g\le 11$, which gives the exponent $1/12$. See [proofs/A066023-fixed-curve-count.md](proofs/A066023-fixed-curve-count.md), [proofs/A066023-fixed-curve-powers.md](proofs/A066023-fixed-curve-powers.md), [proofs/A066023-fixed-curve-denominator.md](proofs/A066023-fixed-curve-denominator.md) and [proofs/A066023-profinite-density.md](proofs/A066023-profinite-density.md); these notes were written for the exponent $1/10$ and are unchanged here.
+
+Added 18 December 2026. [proofs/A066023-twelfth.md](proofs/A066023-twelfth.md) (in Japanese) splits the argument for $1/12$ into three steps:
+
+1. **The fixed curve, in Lean 4.34.1.** `intermediate_fixed_locus` in [proofs/joint-radical/IntermediateResult.lean](proofs/joint-radical/IntermediateResult.lean) gives a nonzero $Q\in\mathbb Q[X,Y]$ with $Q(n,m)=0$ for every intermediate solution, from OpenAI's `jointRadicalBound`. It does not go through H1. [certificates/a066023-locus-lean.txt](certificates/a066023-locus-lean.txt) records the rebuild of 652 modules (648 of them from OpenAI's repository at commit `0a7d702`, listed in [certificates/a066023-locus-imports.txt](certificates/a066023-locus-imports.txt)) and 20 axiom reports, all with only `propext`, `Classical.choice` and `Quot.sound`.
+2. **A finite cover of a fixed curve, on paper.** For any fixed nonzero $Q$, the intermediate solutions on $Q=0$ are covered by finitely many pieces, each a finite set, or contained in the integer points of one polynomial family $(g(z),f(z))$, or a real quadratic two-pole family given by a parameter $v$ with $1\le An|v|$, $|v|\le An$ and integral norms of differences. The pieces are defined in Lean (`PolePiece`, `PoleCover` in [proofs/A066023CurveCountCover.lean](proofs/A066023CurveCountCover.lean)), but their construction (normalization, Siegel's theorem on integral points, genus $0$ curves with a rational point) is a paper proof and is not formalized.
+3. **From the cover to the count, in Lean 4.33.1.** `curve_twelfth_from_fixed_locus` in [proofs/A066023WideTwelfth.lean](proofs/A066023WideTwelfth.lean) takes the fixed curve and the cover construction of step 2 as hypotheses and proves that both the number of intermediate solutions with $n\le N$ and the number of $n\le N$ with $a(n)\ne n^3$ (the minimum written out in Lean) are $O(N^{1/12})$. `curve_twelfth_from_cover` does the same from one cover of all intermediate solutions.
+
+The two Lean parts are built with different versions of Lean and Mathlib. The hypothesis of `curve_twelfth_from_fixed_locus` is written word for word as the conclusion of `intermediate_fixed_locus`, but no single Lean build contains both, and no Lean proof contains step 2. The asymptotic formula with main terms, the perfect powers and the bound for $n+1\mid m+1$ remain paper proofs.
 
 ## Second result: the H1 branch has finitely many candidates
 
@@ -119,7 +134,7 @@ python3 check_a066023_three_block_vojta.py
 python3 -m unittest discover -s tests -p 'test_three_block_vojta.py'
 ```
 
-`verify_a066023_output_degree.py` is the script that rebuilt the Lean files and produced the axiom record. It lists the modules in build order. It relies on helper modules of the working directory that are not included here, so it does not run from this extract as is.
+`verify_a066023_output_degree.py` is the script that rebuilt the Lean files and produced the axiom record. It lists the modules in build order. Its helper modules are included since 18 December 2026; running it from the files of this branch has not been tried.
 
 ## H1: where things stand, and a dead end
 
@@ -220,19 +235,42 @@ So every $P_r(n,t)$ would vanish, a contradiction. With $B$ the largest bound on
 
 **H1 remains open** for $n>2^{130}$, and so does the conjecture; a finite range says nothing about larger $n$. Necessary conditions on H1 candidates that were proved in the working directory in the meantime are not part of this update.
 
+## A side result: the second solution
+
+Added 18 December 2026. This concerns the second smallest solution, not the conjecture, and it uses no Vojta-type result. For every $n\ge2$, both $n^3$ and $n^5$ satisfy $n^7+1\mid m^7+1$. For every integer $k\ge1$ put $n=64k^4$ and
+
+$$m=(n+1)(k+8k^3n^3)+\frac{n^2(n-1)}{2}.$$
+
+Then $n^7+1\mid m^7+1$ and $n^4<m<n^5$. So $n^3$ and $m$ are two solutions between $n$ and $n^5$, and the second smallest solution of each such $n$ is smaller than $n^5$. There are infinitely many such $n$, at least $\lfloor (N/64)^{1/4}\rfloor$ of them up to $N$. The first values:
+
+| $k$ | $n$ | $m$ |
+|---|---|---|
+| 1 | 64 | 136443969 |
+| 2 | 1024 | 70438000003074 |
+
+Why it works ([proofs/A066023-second-family.md](proofs/A066023-second-family.md), in Japanese): expanding gives $(m+n^2)(m-n^3)=(n+1)^2k^2(n^7+1)$, so the product $\prod_{i=0}^{6}\big(m+(-n)^i\big)$, which contains these two factors, is a multiple of $n^7+1$. Its difference from $m^7+1$ is a multiple of $(m+1)\Phi_{14}(n)$, and $n+1\mid m+1$, so the difference is a multiple of $(n+1)\Phi_{14}(n)=n^7+1$ too. The inequalities follow by expanding $m-n^4$ and $n^5-m$ in powers of $k-1$: all coefficients are nonnegative and the constant terms are positive.
+
+In Lean: [proofs/A066023SecondFamily.lean](proofs/A066023SecondFamily.lean) imports only Mathlib. `two_solutions` gives, for $n=64k^4$ with $k\ge1$, two solutions $m$ with $n<m<n^5$, and `infinitely_many` says that the set of such $n$ is infinite. It does not use the fixed curve, OpenAI's theorems or any table computed outside Lean. [certificates/a066023-second-family-lean.txt](certificates/a066023-second-family-lean.txt) records `#print axioms` for its 13 theorems (each uses at most `propext`, `Classical.choice` and `Quot.sound`) and the check of 3 examples, with Lean 4.33.1. The build was run by the agent that wrote the proof.
+
+Not claimed: that $m$ is the second smallest solution, or anything about solutions below $n^3$ for these $n$. The family is not a counterexample to the conjecture, which is about solutions below $n^3$.
+
+**Independent check (18 December 2026).** A second AI agent rebuilt the Lean file through `verify_a066023_second_family.py` (33 s); the output is byte for byte the record. It confirmed that the Lean theorem `family` is the statement above with the single hypothesis $0<k$, and that the file contains no `sorry`, `axiom` or `native_decide`. With its own code it checked the divisibility and both inequalities for $k=1,\dots,200$ in exact integer arithmetic, and as identities in $k$: the remainder of $m^7+1$ on division by $n^7+1$ in $\mathbb Q[k]$ is zero and the quotient has integer coefficients; $(m+n^2)(m-n^3)=(n+1)^2k^2(n^7+1)$ holds identically; and $m-n^4$ and $n^5-m$, written in powers of $k-1$, have nonnegative coefficients and constant terms 119666753 and 937297855. The count $\lfloor (N/64)^{1/4}\rfloor$ is an immediate consequence and not a Lean theorem; Lean proves that the set of such $n$ is infinite.
+
 ## What this depends on
 
 1. **OpenAI's theorem.** The Lean proof passed kernel replay in Andrew Sutherland's [independent check](https://math.mit.edu/~drew/vojta/). `lake comparator` fails there on differing proof terms of auxiliary propositions. That page states that whether the Lean statements say what the paper claims is not settled by those checks. The proof has not been reviewed by human mathematicians. We did not rebuild the external Lean code.
 2. **The application to this problem.** For the existence of the curve and for H1 finiteness this is now done in Lean (see above). The geometric versions, which match surfaces, divisors, heights and counting models to the Lean definitions, remain paper arguments.
-3. **The fixed-curve theorems, needed for the count $O(N^{1/10})$, density 1 and the perfect powers.** The classification of polynomial families for input degree at most 9 is now in Lean (see above). The reduction of the count to that classification uses Siegel's theorem on integral points, which is not available in Mathlib; it remains a paper proof from 4 December 2026, as does the treatment of the two-pole components and of perfect powers.
+3. **The fixed-curve theorems, needed for the count $O(N^{1/12})$, density 1 and the perfect powers.** The classification of polynomial families for input degree at most 11 is now in Lean, and so is the step from a finite cover of the fixed curve to the count (see above). The construction of that cover, including the parameter for the two-pole components, uses Siegel's theorem on integral points, which is not available in Mathlib; it remains a paper proof (from 4 December 2026, written out again in [proofs/A066023-twelfth.md](proofs/A066023-twelfth.md)), as does the treatment of perfect powers.
 
 Before 14 December the same conclusions were conditional on Vojta's conjecture for the 49-point blow-up.
 
 ## What is not claimed
 
 - The conjecture itself.
-- Finiteness of the set of exceptions. If there are infinitely many intermediate solutions, infinitely many lie on a polynomial family of input degree at least 10 or on one unit-power sequence; neither case is excluded here.
+- Finiteness of the set of exceptions. If there are infinitely many intermediate solutions, infinitely many lie on a polynomial family of input degree at least 12 or on one unit-power sequence; neither case is excluded here.
+- A Lean proof of the count $O(N^{1/12})$ from end to end: the finite cover of the fixed curve is constructed on paper, and the two Lean parts are not combined in one build.
 - Any numerical value for $P$, the constants, or $L$.
+- For the family in the side result, that $m$ is the second smallest solution. That family is not a counterexample to the conjecture.
 
 ## Files
 
@@ -240,7 +278,10 @@ Before 14 December the same conclusions were conditional on Vojta's conjecture f
 - `proofs/A066023-fixed-curve-*.md`, `proofs/A066023-profinite-density.md`: counting on a fixed curve.
 - `proofs/A066023-degree-*.md`, `A066023-polynomial.md`, `A066023-pell-families.md` and the remaining notes: the classification of polynomial and unit-power families that the count uses, with their direct supporting notes.
 - `proofs/A066023Curve*.lean`, `proofs/A066023DegreeSeven*.lean`, `proofs/A066023Higher*.lean`, `proofs/A066023Nine*.lean` and the files they import: the classification up to degree 9. `proofs/A066023-curve-classification-lean.md` and `proofs/A066023-curve-uniform-audit.md` describe it.
-- `proofs/joint-radical/*.lean`, `proofs/A066023-vojta-lean-routes.md`: the Lean proofs from `jointRadicalBound` and their description.
+- `proofs/A066023Wide*.lean`, `A066023Minimum.lean` and the files they import: the classification for degrees 10 and 11 and the count from a finite cover. `tests/A066023WideExamples.lean`: examples for the statements. `proofs/A066023-twelfth.md`: the argument for the exponent $1/12$. `certificates/a066023-twelfth-public.sha256` lists these files and the fixed-curve files with their SHA-256.
+- `proofs/joint-radical/*.lean`, `proofs/A066023-vojta-lean-routes.md`: the Lean proofs from `jointRadicalBound` and their description. `proofs/joint-radical/IntermediateResult.lean` states the fixed curve in the form used by the count.
+- `proofs/A066023-second-family.md`, `proofs/A066023SecondFamily.lean`, `certificates/a066023-second-family-lean.txt` and `certificates/a066023-second-family.sha256`: the side result on the second solution.
+- `verify_a066023*.py`, `a066023_*.py`, `lean_guard.py` and `certificates/a066023-lean433/`: the scripts that rebuild the Lean proofs, their helper modules, and the settings of the Lean 4.33.1 project. `certificates/a066023-*-lean.txt` and `certificates/a066023-locus-imports.txt` are their records.
 - `proofs/A066023-three-block-*.md`, `proofs/A066023Output*.lean`: the H1 finiteness note and the Lean proof of the exceptional-curve bound.
 - `proofs/A066023-three-block-through*.md`, `certificates/a066023-three-block-through*.txt` and `certificates/a066023-three-block-through*.sha256`: the H1 range computation up to $2^{130}$ (notes, summary logs and hash lists; the checkers, the certificate data and the Lean sources for it are not included).
 - The other `proofs/*.lean` and `A066023Denominator.lean`: Lean sources cited by the 4 December notes. They are included as written and were not rebuilt for this release.
@@ -261,8 +302,40 @@ It computes the heights and the truncated count on integer examples for both mod
 
 The H1 range computation up to $2^{130}$ cannot be rerun from this branch, because its checkers and certificate data are not included.
 
+The Lean proofs of the fixed curve, of the classification up to degree 11 with the count from a finite cover, and of the second-solution family can be rebuilt with the scripts included since 18 December 2026. This needs Linux x86-64, Python 3.10, Elan, Git, curl, GNU tar, gzip and zstd, and downloads Lean 4.33.1 and 4.34.1, Mathlib and OpenAI's sources at fixed versions. Each script runs one Lean process with one worker through `lean_guard.run_lean`. From the repository root of a fresh copy, prepare the two environments once:
+
+```sh
+set -e
+envdir=open-math-agents/.oma/formal-conjectures
+mkdir -p open-math-agents/.oma
+mkdir "$envdir"
+cp certificates/a066023-lean433/* "$envdir/"
+elan toolchain install leanprover/lean4:v4.33.1
+(cd "$envdir" && LEAN_NUM_THREADS=1 lake exe cache get)
+python3 -Bu verify_a066023_joint_radical.py --prepare
+```
+
+Then:
+
+```sh
+set -e
+work=$(mktemp -d)
+sha256sum --quiet -c certificates/a066023-twelfth-public.sha256
+sha256sum --quiet -c certificates/a066023-second-family.sha256
+python3 -B verify_a066023_locus.py --list > "$work/imports.txt"
+cmp "$work/imports.txt" certificates/a066023-locus-imports.txt
+python3 -Bu verify_a066023_locus.py > "$work/locus.txt"
+cmp "$work/locus.txt" certificates/a066023-locus-lean.txt
+python3 -Bu verify_a066023_wide.py > "$work/wide.txt"
+cmp "$work/wide.txt" certificates/a066023-wide-lean.txt
+python3 -B verify_a066023_second_family.py > "$work/family.txt"
+cmp "$work/family.txt" certificates/a066023-second-family-lean.txt
+```
+
+These records were produced by the agent that wrote the proofs, in its working directory; the fixed curve and the second-solution family were also checked again from the extracted file set, with dependencies already installed. Installing the dependencies over the network in a new environment was not repeated.
+
 ## Credits
 
-The idea of blowing up the 49 points and reducing Vojta's conjecture to exceptional curves for this problem is from the public record #1004859 by Little Mimir / Forge (@njridings) on [Left to Solve](https://lefttosolve.com/p/oeis-a066023). Measuring a greatest common divisor by the height of an exceptional divisor follows [Silverman](https://arxiv.org/abs/math/0407415). The Vojta inequality is from OpenAI's [Vojta's conjecture and strong Bombieri–Lang](https://github.com/openai/math/tree/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026).
+The idea of blowing up the 49 points and reducing Vojta's conjecture to exceptional curves for this problem is from the public record #1004859 by Little Mimir / Forge (@njridings) on [Left to Solve](https://lefttosolve.com/p/oeis-a066023). Measuring a greatest common divisor by the height of an exceptional divisor follows [Silverman](https://arxiv.org/abs/math/0407415). The trace argument that counts labels on a fixed curve, and the case where $G$ has good reduction at 7, both used in the classification for degrees 6 to 9, are from the public record #1003428 by Little Mimir + Astra (@njridings) on Left to Solve; the notes cite it where it is used. The Vojta inequality is from OpenAI's [Vojta's conjecture and strong Bombieri–Lang](https://github.com/openai/math/tree/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026).
 
 This work was produced with AI agents and has not been refereed.

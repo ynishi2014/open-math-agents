@@ -1,0 +1,15 @@
+leanprover/lean4:v4.33.1
+'A066023.SecondFamily.mark_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.SecondFamily.mark_seven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.SecondFamily.seven_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.SecondFamily.pair' depends on axioms: [propext, Quot.sound]
+'A066023.SecondFamily.linear_factor' depends on axioms: [propext, Quot.sound]
+'A066023.SecondFamily.fourth_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.SecondFamily.lt_fifth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.SecondFamily.two_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.SecondFamily.divides' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.SecondFamily.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.SecondFamily.increasing' depends on axioms: [propext]
+'A066023.SecondFamily.two_solutions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A066023.SecondFamily.infinitely_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 13 theorems and 3 examples.
